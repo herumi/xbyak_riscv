@@ -384,8 +384,8 @@ void vmadc_vx(const VReg& vd, const VReg& vs2, const Reg& rs1) { opIVX(0x4600405
 void vmadc_vxm(const VReg& vd, const VReg& vs2, const Reg& rs1) { opIVX(0x44004057, 0, vs2, rs1, vd); }
 void vmadd_vv(const VReg& vd, const VReg& vs1, const VReg& vs2, VM vm=VM::unmasked) { opMVV(0xa4002057, vm, vs2, vs1, vd); }
 void vmadd_vx(const VReg& vd, const Reg& rs1, const VReg& vs2, VM vm=VM::unmasked) { opMVX(0xa4006057, vm, vs2, rs1, vd); }
-void vmand_mm(const VReg& vd, const VReg& vs2, const VReg& vs1, VM vm=VM::unmasked) { opMVV(0x64002057, vm, vs2, vs1, vd); }
-void vmandn_mm(const VReg& vd, const VReg& vs2, const VReg& vs1, VM vm=VM::unmasked) { opMVV(0x60002057, vm, vs2, vs1, vd); }
+void vmand_mm(const VReg& vd, const VReg& vs2, const VReg& vs1) { opMVV(0x66002057, 0, vs2, vs1, vd); }
+void vmandn_mm(const VReg& vd, const VReg& vs2, const VReg& vs1) { opMVV(0x62002057, 0, vs2, vs1, vd); }
 void vmax_vv(const VReg& vd, const VReg& vs2, const VReg& vs1, VM vm=VM::unmasked) { opIVV(0x1c000057, vm, vs2, vs1, vd); }
 void vmax_vx(const VReg& vd, const VReg& vs2, const Reg& rs1, VM vm=VM::unmasked) { opIVX(0x1c004057, vm, vs2, rs1, vd); }
 void vmaxu_vv(const VReg& vd, const VReg& vs2, const VReg& vs1, VM vm=VM::unmasked) { opIVV(0x18000057, vm, vs2, vs1, vd); }
@@ -407,10 +407,10 @@ void vmin_vv(const VReg& vd, const VReg& vs2, const VReg& vs1, VM vm=VM::unmaske
 void vmin_vx(const VReg& vd, const VReg& vs2, const Reg& rs1, VM vm=VM::unmasked) { opIVX(0x14004057, vm, vs2, rs1, vd); }
 void vminu_vv(const VReg& vd, const VReg& vs2, const VReg& vs1, VM vm=VM::unmasked) { opIVV(0x10000057, vm, vs2, vs1, vd); }
 void vminu_vx(const VReg& vd, const VReg& vs2, const Reg& rs1, VM vm=VM::unmasked) { opIVX(0x10004057, vm, vs2, rs1, vd); }
-void vmnand_mm(const VReg& vd, const VReg& vs2, const VReg& vs1, VM vm=VM::unmasked) { opMVV(0x74002057, vm, vs2, vs1, vd); }
-void vmnor_mm(const VReg& vd, const VReg& vs2, const VReg& vs1, VM vm=VM::unmasked) { opMVV(0x78002057, vm, vs2, vs1, vd); }
-void vmor_mm(const VReg& vd, const VReg& vs2, const VReg& vs1, VM vm=VM::unmasked) { opMVV(0x68002057, vm, vs2, vs1, vd); }
-void vmorn_mm(const VReg& vd, const VReg& vs2, const VReg& vs1, VM vm=VM::unmasked) { opMVV(0x70002057, vm, vs2, vs1, vd); }
+void vmnand_mm(const VReg& vd, const VReg& vs2, const VReg& vs1) { opMVV(0x76002057, 0, vs2, vs1, vd); }
+void vmnor_mm(const VReg& vd, const VReg& vs2, const VReg& vs1) { opMVV(0x7a002057, 0, vs2, vs1, vd); }
+void vmor_mm(const VReg& vd, const VReg& vs2, const VReg& vs1) { opMVV(0x6a002057, 0, vs2, vs1, vd); }
+void vmorn_mm(const VReg& vd, const VReg& vs2, const VReg& vs1) { opMVV(0x72002057, 0, vs2, vs1, vd); }
 void vmsbc_vv(const VReg& vd, const VReg& vs2, const VReg& vs1) { opIVV(0x4e000057, 0, vs2, vs1, vd); }
 void vmsbc_vvm(const VReg& vd, const VReg& vs2, const VReg& vs1) { opIVV(0x4c000057, 0, vs2, vs1, vd); }
 void vmsbc_vx(const VReg& vd, const VReg& vs2, const Reg& rs1) { opIVX(0x4e004057, 0, vs2, rs1, vd); }
@@ -455,8 +455,8 @@ void vmv_v_i(const VReg& vd, int32_t simm5) { opIVI(0x5e003057, 0, 0, simm5, vd)
 void vmv_v_v(const VReg& vd, const VReg& vs1) { opIVV(0x5e000057, 0, 0, vs1, vd); }
 void vmv_v_x(const VReg& vd, const Reg& rs1) { opIVX(0x5e004057, 0, 0, rs1, vd); }
 void vmv_x_s(const Reg& rd, const VReg& vs2) { opMVV(0x42002057, 0, vs2, 0, rd); }
-void vmxnor_mm(const VReg& vd, const VReg& vs2, const VReg& vs1, VM vm=VM::unmasked) { opMVV(0x7c002057, vm, vs2, vs1, vd); }
-void vmxor_mm(const VReg& vd, const VReg& vs2, const VReg& vs1, VM vm=VM::unmasked) { opMVV(0x6c002057, vm, vs2, vs1, vd); }
+void vmxnor_mm(const VReg& vd, const VReg& vs2, const VReg& vs1) { opMVV(0x7e002057, 0, vs2, vs1, vd); }
+void vmxor_mm(const VReg& vd, const VReg& vs2, const VReg& vs1) { opMVV(0x6e002057, 0, vs2, vs1, vd); }
 void vnclip_wi(const VReg& vd, const VReg& vs2, int32_t simm5, VM vm=VM::unmasked) { opIVI(0xbc003057, vm, vs2, simm5, vd); }
 void vnclip_wv(const VReg& vd, const VReg& vs2, const VReg& vs1, VM vm=VM::unmasked) { opIVV(0xbc000057, vm, vs2, vs1, vd); }
 void vnclip_wx(const VReg& vd, const VReg& vs2, const Reg& rs1, VM vm=VM::unmasked) { opIVX(0xbc004057, vm, vs2, rs1, vd); }
