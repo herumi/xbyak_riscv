@@ -211,6 +211,10 @@ def generate_OPFVV(instr_name: str, instr_encoding: str, instr_args: List[str]) 
 
 
 def generate_OPMVV(instr_name: str, instr_encoding: str, instr_args: List[str]) -> None:
+    if instr_name.endswith('_mm') and 'vm' in instr_args:
+        # RVV 1.0 §16.1: mask-register logical instructions are always unmasked (vm=1; vm=0 is reserved).
+        instr_encoding = instr_encoding[:6] + '1' + instr_encoding[7:]
+        instr_args = [arg for arg in instr_args if arg != 'vm']
     generate_OPV(instr_name, instr_encoding, instr_args,
                  emitter_name='opMVV', emitter_args=['vm', 'vs2', 'vs1', 'd'])
 

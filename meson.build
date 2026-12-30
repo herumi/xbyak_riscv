@@ -5,7 +5,7 @@
 project(
 	'xbyak_riscv',
 	'cpp',
-	version: '1.34',
+	version: '1.34.1',
 	license: 'BSD-3-Clause',
 	default_options: 'b_ndebug=if-release'
 )
