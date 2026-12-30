@@ -1,4 +1,5 @@
 # History
+- 2026/12/30 ver 1.34.1 remove the VM argument of vm*_mm (vmand_mm, vmor_mm, ...) because the mask-register logical instructions are always unmasked (vm=0 is reserved).
 - 2026/08/30 ver 1.34 li takes a 64-bit immediate (the same expansion as LLVM, Zba/Zbb/Zbs are used if supportBext). define XBYAK_RISCV_LI_OLD for backward compatibility of the old 32-bit li.
 - 2026/08/30 ver 1.33 shorten call/tail/jump and jumps to a defined label (jal, c.j, c.jal, c.beqz, c.bnez).
 - 2026/08/29 ver 1.32 support pseudo instructions call, tail, jump and la.
